@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 従業員マスタ
+model Employee {
+  id           Int       @id @default(autoincrement())
+  employeeCode String    @unique @map("employee_code")
+  name         String
+  department   String
+  position     String
+  isActive     Boolean   @default(true) @map("is_active")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  attendanceRecords AttendanceRecord[]
+
+  @@map("employees")
+}
+
+// 勤怠記録
+model AttendanceRecord {
+  id           Int       @id @default(autoincrement())
+  employeeId   Int       @map("employee_id")
+  date         DateTime
+  clockIn      DateTime  @map("clock_in")
+  clockOut     DateTime? @map("clock_out")
+  breakMinutes Int       @default(60) @map("break_minutes")
+  note         String?
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  employee     Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, date])
+  @@map("attendance_records")
+}

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  --color-primary: #1a56db;
+  --color-primary-hover: #1445b7;
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+  --color-success: #059669;
+  --color-success-hover: #047857;
+  --color-warning: #d97706;
+  --color-muted: #6b7280;
+  --color-border: #d1d5db;
+  --color-bg: #f9fafb;
+}
+
+/* テーブル行ホバー */
+tbody tr:hover {
+  @apply bg-gray-100;
+}
